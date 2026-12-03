@@ -165,9 +165,10 @@ data Namespace = Namespace
     { namespaceText :: !Text
     -- ^ The namespace name.
     , namespaceUtf8 :: BS.ByteString
-    -- ^ Must satisfy the following invariants:
-    --     prop> namespaceUtf8 == encodeUtf8 namespaceText
-    --     prop> length namespaceUtf8 <= fromIntegral (maxBound :: Word8)
+    {- ^ Must satisfy the following invariants:
+    prop> namespaceUtf8 == encodeUtf8 namespaceText
+    prop> length namespaceUtf8 <= fromIntegral (maxBound :: Word8)
+    -}
     }
     deriving (Eq)
 
@@ -366,9 +367,9 @@ instance Binary Command where
     get = do
         WithBinary Magic <- get
         WithBinary commandProtocolVersion <- get
-        unless (isProtocolVersionSupported commandProtocolVersion) $
-            throw $
-                ProtocolVersionNotSupportedError commandProtocolVersion
+        unless (isProtocolVersionSupported commandProtocolVersion)
+            $ throw
+            $ ProtocolVersionNotSupportedError commandProtocolVersion
         WithBinary namespace <- get
         WithBinary commandId <- get
         pure $ Command namespace commandId
