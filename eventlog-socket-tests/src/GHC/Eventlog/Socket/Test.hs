@@ -613,9 +613,9 @@ withEventlogHandle initialTimeoutS timeoutExponent eventlogSocket action =
 
                     -- Check if program is still running:
                     maybePid <- ?programInfo.programPidIO
-                    when (isNothing maybePid) $
-                        error $
-                            "Program " <> ?programInfo.program.name <> " has terminated."
+                    when (isNothing maybePid)
+                        $ error
+                        $ "Program " <> ?programInfo.program.name <> " has terminated."
 
                     -- Wait before retrying:
                     waitFor timeoutS
