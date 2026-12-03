@@ -66,6 +66,7 @@ jobs:
           - "9.8.4"
           - "9.10.3"
           - "9.12.4"
+          - "9.14.1"
         include:
           # Include single ubuntu/arm64 runner:
           - os: "ubuntu-24.04-arm"
