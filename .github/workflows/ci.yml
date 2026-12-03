@@ -64,18 +64,18 @@ jobs:
         ghc-version:
           - "9.6.7"
           - "9.8.4"
-          - "9.10.2"
-          - "9.12.2"
+          - "9.10.3"
+          - "9.12.4"
         include:
           # Include single ubuntu/arm64 runner:
           - os: "ubuntu-24.04-arm"
-            ghc-version: "9.10.2"
+            ghc-version: "9.10.3"
           # Include single macOS/x86 runner:
           - os: "macOS-15-intel"
-            ghc-version: "9.10.2"
+            ghc-version: "9.10.3"
           # Include single macOS/arm64 runner:
           - os: "macOS-latest"
-            ghc-version: "9.10.2"
+            ghc-version: "9.10.3"
 
   #############################################################################
   # Lint with actionlint

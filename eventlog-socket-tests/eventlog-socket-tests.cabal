@@ -11,7 +11,7 @@ copyright:       (c) 2025 Well-Typed
 category:        Test
 build-type:      Simple
 extra-doc-files: CHANGELOG.md
-tested-with:     GHC ==9.6.7 || ==9.8.4 || ==9.10.2 || ==9.12.2
+tested-with:     GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4
 
 flag debug
   description: Enable debug logging
