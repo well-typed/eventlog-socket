@@ -91,7 +91,7 @@ HIDDEN EventlogSocketStatus es_hooks_register_hook(
           .hook_handler = hook_handler,
           .hook_data = hook_data,
           .next = NULL,
-      };
+  };
   memcpy(*entry, &hook_handler_entry, sizeof(EventlogSocketHookHandlerEntry));
 
   // Release the `g_hook_handler_registry_mutex`.
