@@ -9,7 +9,7 @@ author:        Eventlog Socket Contributors
 maintainer:    wen@well-typed.com
 copyright:     (c) 2025 Well-Typed
 category:      Test
-tested-with:   GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4
+tested-with:   GHC ==9.6.7 || ==9.8.4 || ==9.10.3 || ==9.12.4 || ==9.14.1
 
 executable oddball
   main-is:            Main.hs
