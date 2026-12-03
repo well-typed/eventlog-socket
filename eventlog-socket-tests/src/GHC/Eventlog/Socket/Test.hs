@@ -303,6 +303,7 @@ programResource program = case program.buildOrFind of
                                     { std_in = CreatePipe
                                     , std_out = CreatePipe
                                     , std_err = CreatePipe
+                                    , close_fds = True
                                     }
                         (maybeHandleIn, maybeHandleOut, maybeHandleErr, processHandle) <- createProcess_ "cabal" createProcess
 
@@ -346,6 +347,7 @@ programResource program = case program.buildOrFind of
                                     { std_in = CreatePipe
                                     , std_out = CreatePipe
                                     , std_err = CreatePipe
+                                    , close_fds = True
                                     }
                         (maybeHandleIn, Just handleOut, maybeHandleErr, processHandle) <- createProcess_ "cabal" createProcess
 
@@ -440,6 +442,7 @@ forkProgram program programBin = do
                 , std_in = CreatePipe
                 , std_out = CreatePipe
                 , std_err = CreatePipe
+                , close_fds = True
                 }
     (maybeHandleIn, maybeHandleOut, maybeHandleErr, processHandle) <- createProcess_ program.name createProcess
     -- Create the ProgramInfo:
