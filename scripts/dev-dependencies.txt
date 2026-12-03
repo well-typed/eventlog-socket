@@ -4,5 +4,5 @@ cabal=3.12.1.0
 clang-format=23
 doxygen=1
 fourmolu=0.21.0.0
-ghc=9.8.4
+ghc=9.10.3
 shellcheck=0.10.0
